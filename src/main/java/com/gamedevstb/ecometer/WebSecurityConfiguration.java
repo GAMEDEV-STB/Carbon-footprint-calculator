@@ -1,4 +1,4 @@
-package com.simnarachel.ecometer;
+package com.gamedevstb.ecometer;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.simnarachel</groupId>
+    <groupId>com.gamedevstb</groupId>
     <artifactId>ecometer</artifactId>
     <version>1.0.0</version>
     <name>Ecometer Carbon Calculator</name>

@@ -4,6 +4,8 @@ Ecometer is a browser-based carbon-footprint estimator. Users create an account,
 
 Live demo: [ecometer-web-production.up.railway.app](https://ecometer-web-production.up.railway.app)
 
+This web version adapts the calculator from [Simna-Rachel's original Java mini project](https://github.com/Simna-Rachel/Java-mini_project). The browser interface, account system, persistence, and Railway deployment were added for Ecometer.
+
 ## Requirements
 
 - Java 21 and Maven 3.9+ to build locally, or Docker Desktop with Compose
@@ -109,7 +111,7 @@ Railway Free currently includes $5 of monthly resource usage with no card requir
 ## Project structure
 
 ```text
-src/main/java/com/simnarachel/ecometer/    Spring Boot app
+src/main/java/com/gamedevstb/ecometer/     Spring Boot app
 src/main/resources/templates/              Thymeleaf pages
 src/main/resources/static/                  CSS and JavaScript
 src/main/resources/db/migration/            Flyway schema migrations

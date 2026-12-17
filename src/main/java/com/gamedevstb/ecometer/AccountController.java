@@ -1,4 +1,4 @@
-package com.simnarachel.ecometer;
+package com.gamedevstb.ecometer;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

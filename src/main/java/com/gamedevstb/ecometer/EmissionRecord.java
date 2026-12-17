@@ -1,4 +1,4 @@
-package com.simnarachel.ecometer;
+package com.gamedevstb.ecometer;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

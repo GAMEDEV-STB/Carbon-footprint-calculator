@@ -1,4 +1,4 @@
-package com.simnarachel.ecometer;
+package com.gamedevstb.ecometer;
 
 final class EmissionCalculator {
     static final int FACTOR_VERSION = 1;
