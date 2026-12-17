@@ -29,11 +29,11 @@ final class EmissionCalculator {
     }
 
     record Result(double carKg, double electricityKg, double foodKg, double flightsKg) {
-        double totalKg() {
+        public double totalKg() {
             return carKg + electricityKg + foodKg + flightsKg;
         }
 
-        String category() {
+        public String category() {
             if (totalKg() < 250) return "Low estimate";
             if (totalKg() < 600) return "Moderate estimate";
             if (totalKg() < 1_000) return "High estimate";
