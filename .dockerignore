@@ -1,0 +1,15 @@
+.git
+.github
+.railway
+.railwayignore
+.mvn
+.vscode
+target
+bin
+bin-test
+apache-maven-3.9.11
+mysql-connector-j-9.5.0
+*.log
+.env
+.env.*
+!.env.example

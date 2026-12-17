@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculator · Ecometer</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/presets.js}" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">E</span><span>Ecometer</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+        <span class="welcome" th:text="${username}">username</span>
+        <a th:href="@{/history}">History</a>
+        <form th:action="@{/logout}" method="post"><button class="button button-quiet" type="submit">Sign out</button></form>
+    </nav>
+</header>
+
+<main class="page-shell">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">A CLEARER PICTURE, ONE MONTH AT A TIME</p>
+            <h1>Your carbon estimate</h1>
+            <p class="muted">Enter a few activity estimates to see an approximate monthly footprint.</p>
+        </div>
+        <div class="hero-symbol" aria-hidden="true">CO<sub>2</sub></div>
+    </section>
+
+    <div class="content-grid">
+        <section class="card form-card">
+            <div class="section-heading">
+                <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Monthly inputs</h2></div>
+            </div>
+            <form th:action="@{/calculate}" th:object="${emissionForm}" method="post" class="form-stack">
+                <div class="field-block">
+                    <label for="preset">Optional lifestyle starting point</label>
+                    <select id="preset" name="preset">
+                        <option value="custom">Custom values</option>
+                        <option value="student">Student</option>
+                        <option value="homemaker">Homemaker</option>
+                        <option value="professional">Working professional</option>
+                        <option value="business">Business traveler</option>
+                        <option value="remote">Remote worker</option>
+                        <option value="industrial">Industrial worker</option>
+                        <option value="government">Government official</option>
+                        <option value="retired">Retired</option>
+                        <option value="medical">Medical professional</option>
+                        <option value="tech">Tech employee</option>
+                        <option value="airline">Airline staff</option>
+                        <option value="activist">Environmental activist</option>
+                    </select>
+                    <small class="field-hint">Presets only fill the fields. You can edit every value.</small>
+                </div>
+
+                <div class="field-block">
+                    <label for="carKmMonth">Car travel (km this month)</label>
+                    <input id="carKmMonth" th:field="*{carKmMonth}" type="number" min="0" max="1000000" step="0.1" inputmode="decimal" required>
+                    <small class="field-error" th:if="${#fields.hasErrors('carKmMonth')}" th:errors="*{carKmMonth}"></small>
+                </div>
+                <div class="field-block">
+                    <label for="electricityKwhMonth">Electricity (kWh this month)</label>
+                    <input id="electricityKwhMonth" th:field="*{electricityKwhMonth}" type="number" min="0" max="1000000" step="0.1" inputmode="decimal" required>
+                    <small class="field-error" th:if="${#fields.hasErrors('electricityKwhMonth')}" th:errors="*{electricityKwhMonth}"></small>
+                </div>
+                <div class="field-block">
+                    <label for="meatMealsMonth">Meat-based meals (this month)</label>
+                    <input id="meatMealsMonth" th:field="*{meatMealsMonth}" type="number" min="0" max="3100" step="1" inputmode="numeric" required>
+                    <small class="field-error" th:if="${#fields.hasErrors('meatMealsMonth')}" th:errors="*{meatMealsMonth}"></small>
+                </div>
+                <div class="field-block">
+                    <label for="flightsPerYear">Flights (this year)</label>
+                    <input id="flightsPerYear" th:field="*{flightsPerYear}" type="number" min="0" max="1200" step="1" inputmode="numeric" required>
+                    <small class="field-error" th:if="${#fields.hasErrors('flightsPerYear')}" th:errors="*{flightsPerYear}"></small>
+                </div>
+                <div class="period-row">
+                    <div class="field-block">
+                        <label for="reportMonth">Report month</label>
+                        <select id="reportMonth" th:field="*{reportMonth}">
+                            <option th:each="month : ${#numbers.sequence(1, 12)}" th:value="${month}"
+                                    th:text="${T(java.time.Month).of(month).getDisplayName(T(java.time.format.TextStyle).FULL, T(java.util.Locale).ENGLISH)}"></option>
+                        </select>
+                        <small class="field-error" th:if="${#fields.hasErrors('reportMonth')}" th:errors="*{reportMonth}"></small>
+                    </div>
+                    <div class="field-block">
+                        <label for="reportYear">Year</label>
+                        <input id="reportYear" th:field="*{reportYear}" type="number" min="1900" max="2200" step="1" inputmode="numeric" required>
+                        <small class="field-error" th:if="${#fields.hasErrors('reportYear')}" th:errors="*{reportYear}"></small>
+                    </div>
+                </div>
+                <button class="button button-primary button-wide" type="submit">Calculate and save</button>
+            </form>
+        </section>
+
+        <section class="card result-card" th:if="${result != null}">
+            <p class="eyebrow">SAVED ESTIMATE</p>
+            <h2 th:text="${savedPeriod}">2026-01</h2>
+            <p class="result-total"><span th:text="${#numbers.formatDecimal(result.totalKg(), 1, 2)}">0.00</span><small> kg CO2 / month</small></p>
+            <p class="result-category" th:text="${result.category()}">Estimate</p>
+            <div class="breakdown">
+                <div><span>Car travel</span><strong th:text="${#numbers.formatDecimal(result.carKg(), 1, 2)} + ' kg'"></strong></div>
+                <div><span>Electricity</span><strong th:text="${#numbers.formatDecimal(result.electricityKg(), 1, 2)} + ' kg'"></strong></div>
+                <div><span>Meat-based food</span><strong th:text="${#numbers.formatDecimal(result.foodKg(), 1, 2)} + ' kg'"></strong></div>
+                <div><span>Flights</span><strong th:text="${#numbers.formatDecimal(result.flightsKg(), 1, 2)} + ' kg'"></strong></div>
+            </div>
+            <p class="notice notice-success" th:text="|Saved. Recalculating this month updates its record.|"></p>
+        </section>
+
+        <section class="card result-placeholder" th:if="${result == null}">
+            <div class="placeholder-icon" aria-hidden="true">✦</div>
+            <h2>Your breakdown will appear here</h2>
+            <p class="muted">Your estimate is saved to your account. Recalculating a month updates that month's record.</p>
+        </section>
+    </div>
+
+    <section class="footnote">
+        <h2>About this estimate</h2>
+        <p>Factors used: car 0.192 kg CO2/km, electricity 0.142 kg CO2/kWh, meat-based meals 2.5 kg CO2/meal, and flights 250 kg CO2/flight. Annual flights are divided by 12.</p>
+        <p>This is a rough educational estimate, not a verified greenhouse-gas inventory. Actual emissions vary by vehicle, electricity mix, diet, route, and other factors.</p>
+    </section>
+</main>
+</body>
+</html>

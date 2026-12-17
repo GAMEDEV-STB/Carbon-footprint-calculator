@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>History · Ecometer</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">E</span><span>Ecometer</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+        <span class="welcome" th:text="${username}">username</span>
+        <a th:href="@{/}">Calculator</a>
+        <form th:action="@{/logout}" method="post"><button class="button button-quiet" type="submit">Sign out</button></form>
+    </nav>
+</header>
+<main class="page-shell history-shell">
+    <section class="hero">
+        <div><p class="eyebrow">YOUR SAVED REPORTS</p><h1>Monthly history</h1><p class="muted">Review estimates saved to your account.</p></div>
+    </section>
+    <section class="card history-card">
+        <form th:action="@{/history}" method="get" class="year-form">
+            <label for="year">Year</label>
+            <input id="year" name="year" type="number" min="1900" max="2200" th:value="${selectedYear}" required>
+            <button class="button button-secondary" type="submit">Show year</button>
+        </form>
+        <p class="field-error" th:if="${error}" th:text="${error}"></p>
+        <div class="table-wrap" th:if="${!records.isEmpty()}">
+            <table>
+                <thead><tr><th>Month</th><th>Car (kg)</th><th>Electricity (kg)</th><th>Food (kg)</th><th>Flights (kg)</th><th>Total (kg CO2)</th></tr></thead>
+                <tbody>
+                <tr th:each="record : ${records}">
+                    <th scope="row" th:text="${record.monthName}">January</th>
+                    <td th:text="${#numbers.formatDecimal(record.carKmMonth.doubleValue() * 0.192, 1, 2)}"></td>
+                    <td th:text="${#numbers.formatDecimal(record.electricityKwhMonth.doubleValue() * 0.142, 1, 2)}"></td>
+                    <td th:text="${#numbers.formatDecimal(record.meatMealsMonth * 2.5, 1, 2)}"></td>
+                    <td th:text="${#numbers.formatDecimal(record.flightsPerYear * 250.0 / 12.0, 1, 2)}"></td>
+                    <td class="total-cell" th:text="${#numbers.formatDecimal(record.totalEmissionKg.doubleValue(), 1, 2)}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-state" th:if="${records.isEmpty() and error == null}">No reports saved for this year yet.</p>
+        <div class="average-panel" th:if="${average != null}">
+            <span>Average across <strong th:text="${records.size()}">0</strong> saved months</span>
+            <strong><span th:text="${#numbers.formatDecimal(average, 1, 2)}">0.00</span> kg CO2 / month</strong>
+        </div>
+    </section>
+</main>
+</body>
+</html>

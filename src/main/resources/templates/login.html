@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Ecometer</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+    <a class="brand" th:href="@{/login}"><span class="brand-mark">E</span><span>Ecometer</span></a>
+    <p class="eyebrow">CARBON FOOTPRINT CALCULATOR</p>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to estimate emissions and review your saved history.</p>
+
+    <div class="notice notice-success" th:if="${param.registered}">Account created. You can sign in now.</div>
+    <div class="notice notice-success" th:if="${param.logout}">You are signed out.</div>
+    <div class="notice notice-error" th:if="${param.error}">Username or password is incorrect.</div>
+
+    <form th:action="@{/login}" method="post" class="form-stack">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary button-wide" type="submit">Sign in</button>
+    </form>
+    <p class="auth-footer">New here? <a th:href="@{/register}">Create an account</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account · Ecometer</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+    <a class="brand" th:href="@{/login}"><span class="brand-mark">E</span><span>Ecometer</span></a>
+    <p class="eyebrow">START TRACKING</p>
+    <h1>Create your account</h1>
+    <p class="muted">Your saved estimates are private to your account.</p>
+    <form th:action="@{/register}" th:object="${registrationForm}" method="post" class="form-stack">
+        <label for="username">Username</label>
+        <input id="username" th:field="*{username}" type="text" autocomplete="username" required minlength="3" maxlength="32">
+        <small class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+        <small class="field-hint">3–32 letters, numbers, dots, underscores, or hyphens.</small>
+
+        <label for="password">Password</label>
+        <input id="password" th:field="*{password}" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
+        <small class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+        <small class="field-hint">Use 12–72 characters (maximum 72 UTF-8 bytes).</small>
+
+        <label for="confirmation">Confirm password</label>
+        <input id="confirmation" th:field="*{confirmation}" type="password" autocomplete="new-password" required maxlength="72">
+        <small class="field-error" th:if="${#fields.hasErrors('confirmation')}" th:errors="*{confirmation}"></small>
+        <button class="button button-primary button-wide" type="submit">Create account</button>
+    </form>
+    <p class="auth-footer">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+</main>
+</body>
+</html>
